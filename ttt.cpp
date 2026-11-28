@@ -5,7 +5,7 @@
 #include "ttt_funcs.hpp"
 
 std::string board = "---------";
-std::vector <std::string> usedPlacements;
+std::vector <int> usedPlacements;
 
 int main()
 {
@@ -22,9 +22,22 @@ do
     std::cin >> theMove;
     std::transform(theMove.begin(), theMove.end(), theMove.begin(), [](unsigned char c) { return std::tolower(c); });//lower()
     placement = findPlace(theMove);
-    board[placement - 1] = player[0];
+    if (placement == -1)
+    {
+        std::cout << "Invalid placement!";
+        continue;
+    }
+    if (find(usedPlacements.begin(), usedPlacements.end(), placement) == usedPlacements.end())
+    {
+        board[placement - 1] = player[0];
+        usedPlacements.push_back(placement);
+        moves++;
+    }
+    else
+    {
+        std::cout << "\nTaken placement!\n";
+    }
 
-    moves++;
 } while (ctnu);
 
 

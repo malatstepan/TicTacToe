@@ -17,6 +17,7 @@ int findPlace(std::string iwantThat)
 
 void showBoard(const std::string& Board, int Moves)
 {
+    std::cout << "\n";
     int number;
     for (int i = 0; i < 3; i++)
     {
