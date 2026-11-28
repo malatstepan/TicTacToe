@@ -9,13 +9,12 @@ std::vector <int> usedPlacements;
 
 int main()
 {
-bool ctnu = true;
 int moves = 1;
 std::string theMove;
 int placement;
 std::string player;
 
-do
+while (true)
 {
     player = (moves % 2 == 1 ? "X" : "O");
     showBoard(board, moves);
@@ -37,10 +36,14 @@ do
     {
         std::cout << "\nTaken placement!\n";
     }
+    if (checkWin(board, player))
+    {
+        showBoard(board, moves);
+        std::cout << player << " Won!\n";
+        break;
+    }
 
-} while (ctnu);
-
-
+}
 
 return 0;
 }

@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 
 int findPlace(std::string iwantThat)
 {
@@ -42,4 +43,27 @@ void showBoard(const std::string& Board, int Moves)
     }
     std::cout << "   a  b  c";
     std::cout << "\n\nMoving: " << (Moves % 2 == 1 ? "X" : "O") << "\n>";
+}
+
+bool checkWin(std::string board, std::string player)
+{
+    char chplayer = player[0];
+    std::vector<std::vector<int>> wins = {
+        {0, 1, 2},
+        {3, 4, 5},
+        {6, 7, 8},
+        {0, 3, 6},
+        {1, 4, 7},
+        {2, 5, 8},
+        {0, 4, 8},
+        {2, 4, 6}
+    };
+    for (auto combination : wins) {
+        if (board[combination[0]] == chplayer &&
+            board[combination[1]] == chplayer &&
+            board[combination[2]] == chplayer) {
+            return true;
+        }
+    }
+    return false;
 }
