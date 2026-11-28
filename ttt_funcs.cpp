@@ -1,6 +1,6 @@
 #include <iostream>
 
-int findPlace(const std::string& iwantThat)
+int findPlace(std::string iwantThat)
 {
     if (iwantThat == "a1") return 7;
     if (iwantThat == "a2") return 4;
@@ -15,7 +15,7 @@ int findPlace(const std::string& iwantThat)
 }
 
 
-void showBoard(const std::string& Board)
+void showBoard(const std::string& Board, int Moves)
 {
     int number;
     for (int i = 0; i < 3; i++)
@@ -40,4 +40,5 @@ void showBoard(const std::string& Board)
         std::cout << std::endl;
     }
     std::cout << "   a  b  c";
+    std::cout << "\n\nMoving: " << (Moves % 2 == 1 ? "X" : "O") << "\n>";
 }
