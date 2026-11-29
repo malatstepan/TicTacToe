@@ -42,6 +42,12 @@ while (true)
         std::cout << player << " Won!\n";
         break;
     }
+    if (checkDraw(board))
+    {
+        showBoard(board, moves);
+        std::cout << "Draw...\n";
+        break;
+    }
 
 }
 

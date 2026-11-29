@@ -67,3 +67,15 @@ bool checkWin(std::string board, std::string player)
     }
     return false;
 }
+
+bool checkDraw(std::string board)
+{
+    for (int i = 0; i < board.length(); i++)
+    {
+        if (board[i] == '-')
+        {
+            return false;
+        }
+    }
+    return true;
+}
